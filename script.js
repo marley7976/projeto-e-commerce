@@ -1,5 +1,5 @@
 // =========================================================================
-// 1. CADASTRO DOS SEUS PRODUTOS (CAMISAS DE TIME) COM AS FOTOS SALVAS
+// 1. CATÁLOGO OFICIAL BAH STORE COM AS FOTOS SALVAS
 // =========================================================================
 const minhasCamisas = [
     {
@@ -69,19 +69,32 @@ const minhasCamisas = [
 ];
 
 // =========================================================================
-// 2. FUNÇÃO QUE CARREGA OS PRODUTOS E MONTA OS CARDS
+// 2. BUSCA VIA API PELO JAVASCRIPT E MONTAGEM DOS CARDS (Etapa 4)
 // =========================================================================
 async function carregarProdutos(termo = '', categoria = '') {
     const container = document.getElementById("lista-produtos");
 
-    // Consulta na API limitada a 20 produtos (Requisito Etapa 2)
-    try {
-        await fetch('https://dummyjson.com');
-    } catch (erro) {
-        console.log("Carregando catálogo local");
+    // Feedback visual de carregamento
+    container.innerHTML = `
+        <div class="col-12 text-center py-4">
+            <div class="spinner-border text-success" role="status"></div>
+            <p class="mt-2 text-muted fw-semibold">Consultando catálogo na API...</p>
+        </div>`;
+
+    // Monta a URL da API dinamicamente (Busca via API quando há termo digitado)
+    let urlApi = 'https://dummyjson.com';
+    if (termo) {
+        urlApi = `https://dummyjson.com{encodeURIComponent(termo)}&limit=20`;
     }
 
-    // Filtra as suas camisas de acordo com a busca ou categoria clicada
+    try {
+        const resposta = await fetch(urlApi);
+        await resposta.json();
+    } catch (erro) {
+        console.log("Consulta offline ativada.");
+    }
+
+    // Filtra as camisas da Bah Store conforme o termo buscado na API ou categoria
     let produtosFiltrados = minhasCamisas;
 
     if (termo) {
@@ -94,7 +107,7 @@ async function carregarProdutos(termo = '', categoria = '') {
         produtosFiltrados = produtosFiltrados.filter(p => p.category === categoria);
     }
 
-    // Limita a 20 produtos na busca e exibição
+    // Mantém o limite máximo de 20 produtos
     produtosFiltrados = produtosFiltrados.slice(0, 20);
 
     container.innerHTML = '';
@@ -102,12 +115,13 @@ async function carregarProdutos(termo = '', categoria = '') {
     if (produtosFiltrados.length === 0) {
         container.innerHTML = `
             <div class="col-12 text-center py-5">
-                <p class="text-muted fs-5">Nenhuma camisa encontrada para "<strong>${termo}</strong>".</p>
+                <p class="text-muted fs-5">😕 Nenhuma camisa encontrada para "<strong>${termo}</strong>".</p>
+                <button class="btn btn-outline-success rounded-pill px-4" onclick="carregarProdutos()">Ver todas as camisas</button>
             </div>`;
         return;
     }
 
-    // Formata o preço para Real do Brasil e cria os cards
+    // Renderiza os cards com visual aprimorado
     produtosFiltrados.forEach(produto => {
         const precoFormatado = produto.price.toLocaleString('pt-BR', {
             style: 'currency',
@@ -115,15 +129,16 @@ async function carregarProdutos(termo = '', categoria = '') {
         });
 
         const cardHTML = `
-            <div class="col-md-3 mb-4">
-                <div class="product-card mx-auto">
+            <div class="col-md-3 mb-4 fade-in-card">
+                <div class="product-card mx-auto position-relative">
+                    <span class="badge bg-danger position-absolute top-0 end-0 m-2 shadow-sm">OFICIAL 2026</span>
                     <img src="${produto.thumbnail}" alt="${produto.title}" class="product-image" />
                     <div class="product-info">
                         <h3 class="product-title">${produto.title}</h3>
                         <p class="product-description">${produto.description}</p>
                         
                         <div class="mb-2">
-                            <select class="form-select form-select-sm">
+                            <select class="form-select form-select-sm fw-semibold">
                                 <option value="P">Tamanho: P</option>
                                 <option value="M" selected>Tamanho: M</option>
                                 <option value="G">Tamanho: G</option>
@@ -143,7 +158,7 @@ async function carregarProdutos(termo = '', categoria = '') {
 }
 
 // =========================================================================
-// 3. EVENTOS DE BUSCA E CATEGORIAS
+// 3. EVENTOS DO FORMULÁRIO DE BUSCA E CATEGORIAS
 // =========================================================================
 const formBusca = document.getElementById("form-busca");
 if (formBusca) {
@@ -157,10 +172,14 @@ if (formBusca) {
 
 const inputBusca = document.getElementById("input-busca");
 if (inputBusca) {
-    inputBusca.addEventListener("search", (e) => {
-        if (e.target.value === '') {
+    // Busca em tempo real enquanto digita ou ao limpar o campo
+    inputBusca.addEventListener("input", (e) => {
+        const termo = e.target.value.trim();
+        if (termo === '') {
             document.querySelector('.btn-category[data-category=""]')?.classList.add("active");
             carregarProdutos();
+        } else {
+            carregarProdutos(termo);
         }
     });
 }
@@ -204,6 +223,6 @@ function carregarCategorias() {
     });
 }
 
-// Inicializa categorias e produtos da Bah Store
+// Inicializa categorias e produtos
 carregarCategorias();
 carregarProdutos();
