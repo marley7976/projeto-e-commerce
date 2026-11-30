@@ -276,3 +276,26 @@ footer {
         text-align: center;
     }
 }
+
+/* ==========================================================================
+   4. IMPACTO VISUAL E ANIMAÇÕES (Etapa 4)
+   ========================================================================== */
+@keyframes aparecerSuave {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-card {
+    animation: aparecerSuave 0.4s ease-out forwards;
+}
+
+.carousel-caption {
+    backdrop-filter: blur(4px);
+    bottom: 25px;
+}
