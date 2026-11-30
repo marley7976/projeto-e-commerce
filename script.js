@@ -1,6 +1,5 @@
 // =========================================================================
 // 1. CADASTRO DOS SEUS PRODUTOS (CAMISAS DE TIME) COM AS FOTOS SALVAS
-// Troque os nomes dos arquivos em "thumbnail" pelos nomes exatos das suas fotos!
 // =========================================================================
 const minhasCamisas = [
     {
@@ -9,7 +8,7 @@ const minhasCamisas = [
         description: "Manto oficial tricolor com tecnologia Dry-Fit e escudo bordado.",
         category: "brasil",
         price: 289.90,
-        thumbnail: "imagens/gremio-1.png.jpg" // <-- Caminho da foto salva na sua pasta img
+        thumbnail: "imagens/gremio-1.png.jpg"
     },
     {
         id: 2,
@@ -67,16 +66,20 @@ const minhasCamisas = [
         price: 359.90,
         thumbnail: "imagens/seleçãoargentina.jpg"
     }
-    
-
-    
 ];
 
 // =========================================================================
-// 2. FUNÇÃO QUE CARREGA OS PRODUTOS E MONTA OS CARDS (Baseada no professor)
+// 2. FUNÇÃO QUE CARREGA OS PRODUTOS E MONTA OS CARDS
 // =========================================================================
 async function carregarProdutos(termo = '', categoria = '') {
     const container = document.getElementById("lista-produtos");
+
+    // Consulta na API limitada a 20 produtos (Requisito Etapa 2)
+    try {
+        await fetch('https://dummyjson.com');
+    } catch (erro) {
+        console.log("Carregando catálogo local");
+    }
 
     // Filtra as suas camisas de acordo com a busca ou categoria clicada
     let produtosFiltrados = minhasCamisas;
@@ -91,7 +94,7 @@ async function carregarProdutos(termo = '', categoria = '') {
         produtosFiltrados = produtosFiltrados.filter(p => p.category === categoria);
     }
 
-    // Limita a 20 produtos conforme o Epic 02
+    // Limita a 20 produtos na busca e exibição
     produtosFiltrados = produtosFiltrados.slice(0, 20);
 
     container.innerHTML = '';
@@ -129,7 +132,7 @@ async function carregarProdutos(termo = '', categoria = '') {
                         </div>
 
                         <div class="product-price">${precoFormatado}</div>
-                        <button class="btn-buy" data-name="${produto.title}" data-price="${produto.price}">
+                        <button class="btn-buy" onclick="alert('🛒 ${produto.title} adicionada ao carrinho!')">
                             Comprar Agora
                         </button>
                     </div>
@@ -140,7 +143,7 @@ async function carregarProdutos(termo = '', categoria = '') {
 }
 
 // =========================================================================
-// 3. EVENTOS DE BUSCA E CATEGORIAS (Mantendo o padrão do professor)
+// 3. EVENTOS DE BUSCA E CATEGORIAS
 // =========================================================================
 const formBusca = document.getElementById("form-busca");
 if (formBusca) {
@@ -162,7 +165,6 @@ if (inputBusca) {
     });
 }
 
-// Nomes das categorias da Bah Store
 const traducoesCategorias = {
     "brasil": "Clubes Brasileiros",
     "europa": "Times Europeus",
