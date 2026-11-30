@@ -1,259 +1,278 @@
+/* ==========================================================================
+   PALETA OFICIAL - BAH STORE (Verde, Vermelho, Preto e Dourado)
+   ========================================================================== */
+:root {
+    --cor-vermelha: #c8102e;        /* Vermelho Predominante 1 */
+    --cor-vermelha-escura: #8f0a1f; /* Vermelho Hover */
+    --cor-verde: #198754;           /* Verde Predominante 2 */
+    --cor-verde-escura: #0f5132;    /* Verde Hover */
+    --cor-dourada: #f5b800;         /* Dourado / Amarelo Detalhes */
+    --cor-preta: #121416;           /* Preto Base / Contraste */
+    --cor-fundo: #f4f5f7;           /* Fundo Claro Limpo */
+    --cor-branca: #ffffff;
+    --cor-texto: #1e2124;
+    --cor-texto-suave: #6c757d;
+}
 
-/*********** estilo aplicado ao corpo da pagina ***************/
-body{
-    margin:0;
-}
-/********** estilo aplicado aos cards de produto *************/
-.product-card{
-    max-width: 320px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-}
-.product-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-}
-.product-image {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-.product-info {
-    padding: 20px;
-    text-align: center;
-}
-.product-title {
-    font-size: 1.2rem;
-    color: #333;
-    margin-bottom: 8px;
-    font-weight: 700;
-}
-.product-description {
-    font-size: 0.9rem;
-    color: #666;
-    margin-bottom: 16px;
-    min-height: 48px; /* Mantém altura fixa para uniformidade */
-}
-.product-price {
-    font-size: 1.3rem;
-    color: green;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-.btn-buy {
-    background-color: green;
-    border: none;
-    border-radius: 8px;
-    color: white;
-    font-size: 1rem;
-    padding: 12px 24px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    width: 100%;
-}
-.btn-buy:hover {
-    background-color: rgb(20, 65, 20);
-}
-/*************** estilo aplicado ao cabecalho *****************/
-#header{
-    background: linear-gradient(90deg, #1d5028,#28a745);
-    padding: 12px 0;
-}
-.navbar-brand{
-    color: #fff !important;
-    letter-spacing: 1px;
-}
-.nav-link{
-    color: #fff !important;
-    font-weight: 500;
-    transition: 0.3s;
-}
-.nav-link:hover{
-    color: black !important;
-}
-/**************** estilo aplicado ao rodape ********************/
-footer {
-    background: linear-gradient(90deg, #1d5028, #28a745);
-    color: #fff;
-    font-family: Arial, sans-serif;
-}
-.footer-separador{
-    border: 0;
-    border-top: 1px solid black;
-    margin: 1rem;
-}
-.footer-columns{
-    gap:2rem;
-}
-.footer-column{
-    min-width: 200px;
-}
-.footer-column h6{
-    margin-bottom: 1rem;
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
     padding: 0;
 }
-.footer-column ul li a{
-    color: #ccc;
-    font-size: 1.1rem;
-    transition: color 0.3;
-}
-.footer-column ul li a:hover{
-    text-decoration: underline !important; 
-}
-/*************** estilo aplicado a barra de busca *****************/
-.search-box {
-    border-radius: 50px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e0e0e0;
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+
+/* ==========================================================================
+   1. CABEÇALHO ESTILIZADO (Degradê Preto -> Vermelho -> Verde + Borda Dourada)
+   ========================================================================== */
+#header {
+    background: linear-gradient(90deg, var(--cor-preta) 0%, var(--cor-vermelha) 50%, var(--cor-verde) 100%);
+    border-bottom: 4px solid var(--cor-dourada);
+    padding: 12px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
 }
 
-.search-box:focus-within {
-    border-color: #28a745;
-    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.2);
+#header .navbar-brand {
+    color: var(--cor-branca) !important;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease;
+}
+
+#header .navbar-brand:hover {
+    transform: scale(1.03);
+}
+
+#header .nav-link {
+    color: var(--cor-branca) !important;
+    font-weight: 600;
+    padding: 8px 16px !important;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+#header .nav-link:hover {
+    background-color: var(--cor-preta);
+    color: var(--cor-dourada) !important;
+}
+
+/* ==========================================================================
+   CARROSSEL E FAIXA DE BENEFÍCIOS
+   ========================================================================== */
+.carousel-item img {
+    max-height: 450px;
+    object-fit: cover;
+}
+
+.beneficios-bar {
+    background-color: var(--cor-branca);
+    border-bottom: 3px solid var(--cor-verde);
+}
+
+/* ==========================================================================
+   BUSCA E CATEGORIAS (Alternando Vermelho e Verde com Destaque Dourado)
+   ========================================================================== */
+.search-box {
+    border-radius: 50px;
+    border: 2px solid var(--cor-vermelha);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .btn-search {
-    background-color: green;
-    color: #fff;
+    background-color: var(--cor-vermelha);
+    color: var(--cor-branca);
     border: none;
     border-radius: 50px;
-    font-weight: 600;
-    transition: background-color 0.3s ease;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
 }
 
 .btn-search:hover {
-    background-color: rgb(20, 65, 20);
+    background-color: var(--cor-vermelha-escura);
 }
 
-/*************** estilo aplicado a faixa de beneficios *****************/
-.beneficios-bar {
-    background-color: #f4f9f5;
-    border-bottom: 1px solid #d8ebd9;
-}
-
-.beneficios-icon {
-    width: 48px;
-    height: 48px;
-    background-color: #e1f3e4;
-    color: #1d5028;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    flex-shrink: 0;
-    transition: transform 0.3s ease, background-color 0.3s ease;
-}
-
-.beneficios-item:hover .beneficios-icon {
-    transform: scale(1.1);
-    background-color: #28a745;
-}
-
-/*************** estilo aplicado as pilulas de categoria *****************/
 .btn-category {
-    background-color: #fff;
-    color: #1d5028;
-    border: 1px solid #28a745;
+    background-color: var(--cor-branca);
+    border: 2px solid var(--cor-verde);
+    color: var(--cor-verde);
     border-radius: 50px;
-    padding: 6px 18px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    text-transform: capitalize;
+    padding: 8px 22px;
+    font-weight: 700;
+    transition: all 0.2s ease;
 }
 
-.btn-category:hover {
-    background-color: #e1f3e4;
-}
-
+.btn-category:hover,
 .btn-category.active {
-    background-color: #28a745;
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.25);
+    background: linear-gradient(90deg, var(--cor-vermelha) 0%, var(--cor-verde) 100%);
+    border-color: var(--cor-dourada);
+    color: var(--cor-branca);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
-/*************** banner *****************/
-.banner{
-    background-image: url("assets/bannerBlackFrieday.webp");
+
+/* ==========================================================================
+   CARDS DE PRODUTOS (Verde, Vermelho, Preto e Dourado em Equilíbrio)
+   ========================================================================== */
+.product-card {
+    max-width: 320px;
+    background: var(--cor-branca);
+    border-radius: 14px;
+    border: 2px solid #e9ecef;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(200, 16, 46, 0.2);
+    border-color: var(--cor-dourada);
+}
+
+.product-image {
     width: 100%;
-    height: 200px;
-    /* faz a imagem cobrir todo o conteúdo sem esticar */
-    background-size: cover;
-    /* centraliza a imagem */
-    background-position: center;
-    /* impede que a imagem se repita */
-    background-repeat: no-repeat;
+    height: 220px;
+    object-fit: contain;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #f1f3f5;
 }
-/********** estilo aplicado na pagina de contato ****************/
-.contact-header {       
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/foto-contato.jpg') center/cover no-repeat;
-    color: white;
+
+.product-info {
+    padding: 20px;
     text-align: center;
-    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
-.contact-card {
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    transition: transform 0.2s;
+
+.product-title {
+    font-size: 1.15rem;
+    color: var(--cor-preta);
+    margin-bottom: 8px;
+    font-weight: 700;
 }
-.contact-card:hover {
-    transform: scale(1.03);
+
+.product-description {
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+    margin-bottom: 16px;
+    min-height: 48px;
 }
-/**************** about hero *********************/
-.about-hero{
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/escritorio.jpg') center/cover no-repeat;
-    color: white;
-    text-align: center;
-    padding: 100px 20px;
+
+/* Preço em Verde Esmeralda */
+.product-price {
+    font-size: 1.4rem;
+    color: var(--cor-verde);
+    font-weight: 800;
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+/* Botão de compra em Vermelho com destaque Dourado ao passar o mouse */
+.btn-buy {
+    background-color: var(--cor-vermelha);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: var(--cor-branca);
+    font-weight: bold;
+    cursor: pointer;
+    padding: 12px 24px;
+    transition: all 0.2s ease;
     width: 100%;
 }
 
-/***************** valores da empresa *******************/
-.caixa{
-    display: flex;
-    flex-direction: row;
-    gap: 30px;
-    justify-content: center;
+.btn-buy:hover {
+    background-color: var(--cor-verde);
+    border-color: var(--cor-dourada);
+    color: var(--cor-branca);
 }
-.valores-card{
-    background-color: #2e7d32;
-    color: #fff;
-    border-radius: 15px;
-    padding: 25px;
-    text-align: center;
-    transition: all 0.4s ease;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    cursor: pointer;
+
+/* ==========================================================================
+   2. RODAPÉ ESTILIZADO (Base Preta, Borda Vermelha/Verde e Títulos Dourados)
+   ========================================================================== */
+footer {
+    background-color: var(--cor-preta);
+    border-top: 5px solid transparent;
+    border-image: linear-gradient(90deg, var(--cor-verde) 0%, var(--cor-vermelha) 50%, var(--cor-dourada) 100%) 1;
+    color: var(--cor-branca);
 }
-.valores-card:hover{
-    background-color: #1d5028;
-    transform: translate(-8px) scale(1.03);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+
+.footer-column h3 {
+    color: var(--cor-dourada);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
 }
-.valores-card::after{
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25),transparent);
-    transition: 0.6s;
+
+.text-grey-dark {
+    color: #ced4da !important;
+    transition: color 0.2s ease, padding-left 0.2s ease;
 }
-.valores-card:hover::after {
-    left: 100%;
+
+.text-grey-dark:hover {
+    color: var(--cor-dourada) !important;
+    padding-left: 5px;
 }
-/************** fotos dos colaboradores - team ***************/
-.team img{
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin: 25px;
+
+.footer-bottom {
+    background-color: #0a0b0c;
+    padding: 20px 10px;
+}
+
+/* ==========================================================================
+   3. BREAKPOINTS RESPONSIVOS (Celulares, Tablets e Telas Grandes)
+   ========================================================================== */
+
+/* Breakpoint 1: Tablets e telas médias (até 991px) */
+@media (max-width: 991px) {
+    .carousel-item img {
+        max-height: 340px;
+    }
+
+    #header .navbar-nav {
+        padding-top: 15px;
+        gap: 8px;
+    }
+
+    .footer-columns {
+        justify-content: flex-start !important;
+        padding: 0 20px;
+        gap: 30px;
+    }
+}
+
+/* Breakpoint 2: Celulares grandes / Modo paisagem (até 767px) */
+@media (max-width: 767px) {
+    h1.display-3 {
+        font-size: 2rem;
+    }
+
+    .carousel-item img {
+        max-height: 240px;
+    }
+
+    .product-card {
+        max-width: 100%;
+    }
+}
+
+/* Breakpoint 3: Celulares pequenos (até 480px) */
+@media (max-width: 480px) {
+    #header .navbar-brand span {
+        font-size: 1.1rem;
+    }
+
+    .btn-category {
+        padding: 6px 14px;
+        font-size: 0.85rem;
+    }
+
+    .footer-column {
+        width: 100%;
+        text-align: center;
+    }
 }

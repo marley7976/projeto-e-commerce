@@ -40,3 +40,4 @@ cd projeto-e-commerce
 - **Rafael Romero** — [blacksafira05-prog](https://github.com)
 
 *Projeto acadêmico desenvolvido na FATEC © 2026 — Bah Store.*
+
