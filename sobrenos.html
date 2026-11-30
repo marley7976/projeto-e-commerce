@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,45 +11,49 @@
 </head>
 <body>
     <!----------------------------- area do header - lado esquerdo ------------------------------>
-    <nav style="position: sticky; top: 0; z-index: 1;" class="navbar navbar-expand-lg" data-bs-target="#menu" id="header">
+    <nav style="position: sticky; top: 0; z-index: 1000;" class="navbar navbar-expand-lg" data-bs-target="#menu" id="header">
         <div class="container">
-            <a style="text-decoration: none;" class="navbar text-white fs-5" href="index.html">BAH STORE</a>
+            <a style="text-decoration: none;" class="navbar text-white fs-5 d-flex align-items-center gap-2" href="index.html">
+                <img src="imagens/bahstore.jpg.jpg" alt="logo-bah-store" width="40" height="40" class="rounded-circle">
+                <span>BAH STORE</span>
+            </a>
             <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Alternar navegação">☰</button>
             <!-- lado direito do header -->
             <div class="collapse navbar-collapse justify-content-end" id="menu">
                 <ul class="navbar-nav align-items-center">
-                    <li class="nav-item"><a class="nav-link fs-5" href="sobrenos.html">Sobre nós</a></li>
+                    <li class="nav-item"><a class="nav-link fs-5 active fw-bold" href="sobrenos.html">Sobre nós</a></li>
                     <li class="nav-item"><a class="nav-link fs-5" href="carrinho.html">Carrinho</a></li> 
                     <li class="nav-item"><a class="nav-link fs-5" href="contato.html">Contato</a></li>
                     <!-- logo -->
                     <li class="nav-item ms-lg-3">
                         <a class="btn d-flex align-items-center px-3 py-2" href="index.html">
-                            <img src="assets/logo.png" alt="logo-empresa" width="40" height="40" class="rounded-circle">
-                        </a >
+                            <img src="imagens/bahmantoqueetri.jpg" alt="logo-empresa" width="40" height="40" class="rounded-circle">
+                        </a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
-    <!------------------ Hero section da senao inicial ---------------------->
+
+    <!------------------ Hero section da secao inicial ---------------------->
     <section class="about-hero">
         <h1 class="display-4 fw-bold">Quem Somos</h1>
-                <img class="img-fluid rounded-4 shadow-lg" src="imagens/bahstore.jpg.jpg" style="max-width: 100%; object-fit: cover;" alt="foto da loja">
-        <p class="lead">Conheça a história da BAH STORE e nosso compromisso com você.</p>
+        <p class="lead mb-0">Conheça a história da BAH STORE e nosso compromisso com você.</p>
     </section>
+
     <!-------------------- container sobre nos ---------------------->
     <div class="container my-5">
         <div class="row g-5 align-items-center">
             <!------ imagem da loja ------>
             <div class="col-lg-5 d-flex justify-content-center">
-                <img class="img-fluid rounded-4 shadow-lg" src="imagens/bahmantoqueetri.jpg" style="max-width: 90%; object-fit: cover;" alt="foto da loja">
+                <img class="img-fluid rounded-4 shadow-lg" src="imagens/bahstore.jpg.jpg" style="max-width: 90%; object-fit: cover; border: 3px solid #f5b800;" alt="foto da loja">
             </div>
 
             <!------ texto ao lado da imagem ------->
             <div class="col-lg-7">
                 <h2 class="fw-bold mb-4 text-success">Nossa História</h2>
                 <p class="fs-5 text-muted">
-                    A <strong>BAH STORE</strong> A Bah Store nasceu da paixão pelo futebol e da vontade de criar um espaço onde todo torcedor pudesse encontrar o manto do seu time com facilidade, qualidade e preço justo.
+                    A <strong>BAH STORE</strong> nasceu da paixão pelo futebol e da vontade de criar um espaço onde todo torcedor pudesse encontrar o manto do seu time com facilidade, qualidade e preço justo.
                 </p>
                 <p class="fs-5 text-muted">
                     Trabalhamos com dedicação para trazer a melhor qualidade em produtos esportivos, oferecendo uma experiência de compra que vai além da simples aquisição de um item. Nosso objetivo é conectar torcedores com seus clubes, proporcionando momentos de alegria e orgulho.
@@ -62,88 +66,85 @@
     <!--------------------- valores da empresa ------------------>
     <div class="container text-center my-5">
         <h2 class="fw-bold mb-4 text-success">Nossos Valores</h2>
-        <div class="caixa row">
-
-            <div class="caixa col-md-4">
+        <div class="row g-4">
+            <div class="col-md-4">
                 <div class="valores-card p-4 border rounded shadow-sm">
                     <h4>Confiança</h4>
-                    <p>Priorizamos transparência em todas as etapas da sua compra.</p>
+                    <p class="mb-0 text-muted">Priorizamos transparência em todas as etapas da sua compra.</p>
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="valores-card p-4 border rounded shadow-sm">
                     <h4>Iniciativa</h4>
-                    <p>Priorizamos a iniciativa e produtividade para o melhor produto.</p>
+                    <p class="mb-0 text-muted">Priorizamos a iniciativa e produtividade para o melhor produto.</p>
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="valores-card p-4 border rounded shadow-sm">
                     <h4>Compromisso</h4>
-                    <p>Honramos nossos prazos e entregamos resultados.</p>
+                    <p class="mb-0 text-muted">Honramos nossos prazos e entregamos resultados.</p>
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="valores-card p-4 border rounded shadow-sm">
                     <h4>Inovação</h4>
-                    <p>Valorizamos o trabalho em equipe e o crescimento coletivo.</p>
+                    <p class="mb-0 text-muted">Buscamos sempre as melhores tecnologias e tendências esportivas.</p>
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="valores-card p-4 border rounded shadow-sm">
                     <h4>Colaboração</h4>
-                    <p>Valorizamos o trabalho em equipe e o crescimento coletivo.</p>
+                    <p class="mb-0 text-muted">Valorizamos o trabalho em equipe e o crescimento coletivo.</p>
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="valores-card p-4 border rounded shadow-sm">
                     <h4>Excelência</h4>
-                    <p>Entregamos com qualidade, superando expectativas.</p>
+                    <p class="mb-0 text-muted">Entregamos com qualidade, superando expectativas.</p>
                 </div>
             </div>
-
         </div>
     </div>
 
     <!------------------- Equipe ------------------->
     <div class="container my-5">
-        <h2 class="fw-bold text-center text-success">Nosso Time</h2>
-        <div class="row text-center team">
+        <h2 class="fw-bold text-center text-success mb-4">Nosso Time</h2>
+        <div class="row text-center team g-4">
             <div class="col-md-4">
-                <img src="imagens/renan.jpg.png" alt="foto pessoal">
-                <h5>MARLEY RENAN </h5>
-                <p>Fundador e CEO</p>
+                <img src="imagens/renan.jpg.png" alt="Marley Renan">
+                <h5>MARLEY RENAN</h5>
+                <p class="text-muted">Fundador e CEO</p>
             </div>
 
             <div class="col-md-4">
-                <img src="imagens/romero.jpg.jpeg" alt="foto pessoal">
-                <h5>rafael romero </h5>
-                <p>socio e colaborador</p>
+                <img src="imagens/romero.jpg.jpeg" alt="Rafael Romero">
+                <h5>Rafael Romero</h5>
+                <p class="text-muted">Sócio e Colaborador</p>
             </div>
 
             <div class="col-md-4">
-                <img src="imagens/wilian.jpg.jpg" alt="foto pessoal">
-                <h5>wilian</h5>
-                <p>Suporte ao cliente</p>
+                <img src="imagens/wilian.jpg.jpg" alt="Wilian">
+                <h5>Wilian</h5>
+                <p class="text-muted">Suporte ao Cliente</p>
             </div>
         </div>
     </div>
 
     <!-------------------------- footer ----------------------------->
-    <footer class="text-white pt-5 pb-3">
+    <footer class="text-white mt-5 pt-5 pb-3">
         <div class="footer-columns d-flex justify-content-around text-start flex-wrap mt-5">
-
             <!-- primeira coluna -->
             <div class="footer-column">
                 <h3>Institucional</h3>
                 <ul class="list-unstyled d-flex flex-column gap-2">
-                    <li><a class="text-grey-dark text-decoration-none" href="#">Sobre Nós</a></li>
-                    <li><a class="text-grey-dark text-decoration-none" href="#">Central de ajuda</a></li>
-                    <li><a class="text-grey-dark text-decoration-none" href="#">Fale conosco</a></li>
+                    <li><a class="text-grey-dark text-decoration-none" href="sobrenos.html">Sobre Nós</a></li>
+                    <li><a class="text-grey-dark text-decoration-none" href="contato.html">Central de ajuda</a></li>
+                    <li><a class="text-grey-dark text-decoration-none" href="contato.html">Fale conosco</a></li>
                 </ul>
             </div>
 
@@ -153,7 +154,7 @@
                 <ul class="list-unstyled d-flex flex-column gap-2">
                     <li><a class="text-grey-dark text-decoration-none" href="#">Meus pedidos</a></li>
                     <li><a class="text-grey-dark text-decoration-none" href="#">Lista de desejos</a></li>
-                    <li><a class="text-grey-dark text-decoration-none" href="#">Carrinho</a></li>
+                    <li><a class="text-grey-dark text-decoration-none" href="carrinho.html">Carrinho</a></li>
                     <li><a class="text-grey-dark text-decoration-none" href="#">Acompanhar Entrega</a></li>
                     <li><a class="text-grey-dark text-decoration-none" href="#">Dados Cadastrais</a></li>
                 </ul>
@@ -172,7 +173,6 @@
             </div>
         </div>
 
-        <!-- direitos autorais e informações legais -->
         <div class="footer-bottom text-center mt-5 pt-4 border-top border-secondary">
             <p class="mb-2">
                 <small>
@@ -180,12 +180,17 @@
                     <a href="#" class="text-white text-decoration-underline">Termos e Condições</a>.
                 </small>
             </p>
-
             <address class="mb-2">
                 <small>
                     BAH Store Comércio Ltda. &bull; CNPJ: 12.1909.000/0001-00<br>
-                    Av. Padre Cacique, n°891,Praia de Belas, CEP 90810-240<br>
+                    Av. Padre Cacique, n°891, Praia de Belas, CEP 90810-240<br>
                     E-mail: <a href="mailto:faleconosco@BahStore.com" class="text-white text-decoration-none">faleconosco@BahStore.com</a>
+                </small>
+            </address>
+ <small>
+                    BAH Store Comércio Ltda. &bull; CNPJ: 12.1909.000/0001-00<br>
+                    Av. Padre Cacique, n°891,Praia de Belas, CEP 90810-240<br>
+                    E-mail: <a href="mailto:faleconosco@Batore.com" class="text-white text-decoration-none">faleconosco@tucanstore.com</a>
                 </small>
             </address>
 
