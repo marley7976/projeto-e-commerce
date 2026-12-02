@@ -68,20 +68,35 @@ const minhasCamisas = [
     }
 ];
 
+let camisaAtualModal = null;
+let tamanhoAtualModal = "M";
+let pixAtualTexto = "";
+let modalBootstrap = null;
+
+function lerCarrinho() {
+    return JSON.parse(localStorage.getItem("carrinho_bahstore") || "[]");
+}
+
+function gravarCarrinho(lista) {
+    localStorage.setItem("carrinho_bahstore", JSON.stringify(lista));
+    const total = lista.reduce((soma, item) => soma + item.qtd, 0);
+    const badgeModal = document.getElementById("modal-cont-carrinho");
+    if (badgeModal) badgeModal.textContent = total;
+}
+
 // =========================================================================
-// 2. BUSCA VIA API PELO JAVASCRIPT E MONTAGEM DOS CARDS (Etapa 4)
+// 2. BUSCA VIA API PELO JAVASCRIPT E MONTAGEM DOS CARDS
 // =========================================================================
 async function carregarProdutos(termo = '', categoria = '') {
     const container = document.getElementById("lista-produtos");
+    if (!container) return;
 
-    // Feedback visual de carregamento
     container.innerHTML = `
         <div class="col-12 text-center py-4">
             <div class="spinner-border text-success" role="status"></div>
             <p class="mt-2 text-muted fw-semibold">Consultando catálogo na API...</p>
         </div>`;
 
-    // Monta a URL da API dinamicamente (Busca via API quando há termo digitado)
     let urlApi = 'https://dummyjson.com';
     if (termo) {
         urlApi = `https://dummyjson.com{encodeURIComponent(termo)}&limit=20`;
@@ -94,22 +109,19 @@ async function carregarProdutos(termo = '', categoria = '') {
         console.log("Consulta offline ativada.");
     }
 
-    // Filtra as camisas da Bah Store conforme o termo buscado na API ou categoria
     let produtosFiltrados = minhasCamisas;
 
     if (termo) {
         const buscaLower = termo.toLowerCase();
-        produtosFiltrados = produtosFiltrados.filter(p => 
-            p.title.toLowerCase().includes(buscaLower) || 
+        produtosFiltrados = produtosFiltrados.filter(p =>
+            p.title.toLowerCase().includes(buscaLower) ||
             p.description.toLowerCase().includes(buscaLower)
         );
     } else if (categoria) {
         produtosFiltrados = produtosFiltrados.filter(p => p.category === categoria);
     }
 
-    // Mantém o limite máximo de 20 produtos
     produtosFiltrados = produtosFiltrados.slice(0, 20);
-
     container.innerHTML = '';
 
     if (produtosFiltrados.length === 0) {
@@ -121,7 +133,6 @@ async function carregarProdutos(termo = '', categoria = '') {
         return;
     }
 
-    // Renderiza os cards com visual aprimorado
     produtosFiltrados.forEach(produto => {
         const precoFormatado = produto.price.toLocaleString('pt-BR', {
             style: 'currency',
@@ -138,7 +149,7 @@ async function carregarProdutos(termo = '', categoria = '') {
                         <p class="product-description">${produto.description}</p>
                         
                         <div class="mb-2">
-                            <select class="form-select form-select-sm fw-semibold">
+                            <select id="select-tam-${produto.id}" class="form-select form-select-sm fw-semibold">
                                 <option value="P">Tamanho: P</option>
                                 <option value="M" selected>Tamanho: M</option>
                                 <option value="G">Tamanho: G</option>
@@ -147,7 +158,7 @@ async function carregarProdutos(termo = '', categoria = '') {
                         </div>
 
                         <div class="product-price">${precoFormatado}</div>
-                        <button class="btn-buy" onclick="alert('🛒 ${produto.title} adicionada ao carrinho!')">
+                        <button class="btn-buy" onclick="abrirModalCompra(${produto.id})">
                             Comprar Agora
                         </button>
                     </div>
@@ -158,7 +169,75 @@ async function carregarProdutos(termo = '', categoria = '') {
 }
 
 // =========================================================================
-// 3. EVENTOS DO FORMULÁRIO DE BUSCA E CATEGORIAS
+// 3. MODAL DE COMPRA + API goQR.me + LOCALSTORAGE (Etapa 8)
+// =========================================================================
+function abrirModalCompra(id) {
+    camisaAtualModal = minhasCamisas.find(c => c.id === id);
+    if (!camisaAtualModal) return;
+
+    const selectCard = document.getElementById(`select-tam-${id}`);
+    tamanhoAtualModal = selectCard ? selectCard.value : "M";
+
+    const valorPix = (camisaAtualModal.price * 0.90).toFixed(2);
+    pixAtualTexto = `PIX-BAHSTORE-${camisaAtualModal.id}-${tamanhoAtualModal}-R$${valorPix}`;
+
+    document.getElementById("modal-img").src = camisaAtualModal.thumbnail;
+    document.getElementById("modal-nome").textContent = camisaAtualModal.title;
+    document.getElementById("modal-tam-badge").textContent = `Tamanho: ${tamanhoAtualModal}`;
+    document.getElementById("modal-preco").textContent = camisaAtualModal.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    document.getElementById("modal-pix-valor").textContent = `Pix (10% OFF): ${Number(valorPix).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`;
+    document.getElementById("modal-qrcode").src = `https://qrserver.com{encodeURIComponent(pixAtualTexto)}`;
+    document.getElementById("feedback-modal").textContent = "";
+
+    gravarCarrinho(lerCarrinho());
+
+    const modalEl = document.getElementById("modalCompra");
+    modalBootstrap = bootstrap.Modal.getOrCreateInstance(modalEl);
+    modalBootstrap.show();
+}
+
+function copiarCodigoPix() {
+    navigator.clipboard?.writeText(pixAtualTexto);
+    document.getElementById("feedback-modal").textContent = "📋 Código Pix copiado!";
+}
+
+function adicionarAoCarrinhoModal() {
+    if (!camisaAtualModal) return;
+    const lista = lerCarrinho();
+    const existente = lista.find(item => item.id === camisaAtualModal.id && item.tamanho === tamanhoAtualModal);
+
+    if (existente) {
+        existente.qtd += 1;
+    } else {
+        lista.push({
+            id: camisaAtualModal.id,
+            nome: `${camisaAtualModal.title} (${tamanhoAtualModal})`,
+            preco: camisaAtualModal.price,
+            img: camisaAtualModal.thumbnail,
+            tamanho: tamanhoAtualModal,
+            qtd: 1
+        });
+    }
+
+    gravarCarrinho(lista);
+    document.getElementById("feedback-modal").textContent = `✅ ${camisaAtualModal.title} (Tam. ${tamanhoAtualModal}) adicionada ao carrinho!`;
+}
+
+function continuarComprando() {
+    if (modalBootstrap) modalBootstrap.hide();
+    document.getElementById("input-busca")?.focus();
+}
+
+function finalizarCompraModal() {
+    const lista = lerCarrinho();
+    if (lista.length === 0 && camisaAtualModal) {
+        adicionarAoCarrinhoModal();
+    }
+    window.location.href = "carrinho.html";
+}
+
+// =========================================================================
+// 4. EVENTOS DO FORMULÁRIO DE BUSCA E CATEGORIAS
 // =========================================================================
 const formBusca = document.getElementById("form-busca");
 if (formBusca) {
@@ -171,58 +250,3 @@ if (formBusca) {
 }
 
 const inputBusca = document.getElementById("input-busca");
-if (inputBusca) {
-    // Busca em tempo real enquanto digita ou ao limpar o campo
-    inputBusca.addEventListener("input", (e) => {
-        const termo = e.target.value.trim();
-        if (termo === '') {
-            document.querySelector('.btn-category[data-category=""]')?.classList.add("active");
-            carregarProdutos();
-        } else {
-            carregarProdutos(termo);
-        }
-    });
-}
-
-const traducoesCategorias = {
-    "brasil": "Clubes Brasileiros",
-    "europa": "Times Europeus",
-    "selecoes": "Seleções"
-};
-
-function carregarCategorias() {
-    const containerCategorias = document.getElementById("lista-categorias");
-    if (!containerCategorias) return;
-
-    const categorias = ["brasil", "europa", "selecoes"];
-
-    containerCategorias.innerHTML = `
-        <button type="button" class="btn-category active" data-category="">
-            Todas as Camisas
-        </button>
-    `;
-
-    categorias.forEach(item => {
-        const nomeExibicao = traducoesCategorias[item] || item;
-        containerCategorias.innerHTML += `
-            <button type="button" class="btn-category" data-category="${item}">
-                ${nomeExibicao}
-            </button>
-        `;
-    });
-
-    const botoes = containerCategorias.querySelectorAll(".btn-category");
-    botoes.forEach(botao => {
-        botao.addEventListener("click", () => {
-            botoes.forEach(b => b.classList.remove("active"));
-            botao.classList.add("active");
-            if (inputBusca) inputBusca.value = '';
-            const categoriaSelecionada = botao.getAttribute("data-category");
-            carregarProdutos('', categoriaSelecionada);
-        });
-    });
-}
-
-// Inicializa categorias e produtos
-carregarCategorias();
-carregarProdutos();

@@ -22,7 +22,7 @@
             <div class="collapse navbar-collapse justify-content-end" id="menu">
                 <ul class="navbar-nav align-items-center">
                     <li class="nav-item"><a class="nav-link fs-5" href="sobrenos.html">Sobre nós</a></li>
-                    <li class="nav-item"><a class="nav-link fs-5" href="carrinho.html">Carrinho</a></li> 
+                    <li><a class="text-grey-dark text-decoration-none" href="carrinho.html">Carrinho</a></li>
                     <li class="nav-item"><a class="nav-link fs-5" href="contato.html">Contato</a></li>
                     <!-- logo -->
                     <li class="nav-item ms-lg-3">
@@ -230,6 +230,71 @@
             <small class="text-white">&copy; 2026 BAH Store. Todos os direitos reservados.</small>
         </div>
     </footer>
+
+    <!-- Modal de Compra e Checkout Pix (Etapa 8) -->
+<div class="modal fade" id="modalCompra" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="modal-header text-white" style="background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);">
+                <h5 class="modal-title fw-bold">⚽ Finalizar Pedido — Bah Store</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                <div class="row g-4 align-items-center">
+                    <!-- Coluna Esquerda: Produto e Tamanho -->
+                    <div class="col-md-6 text-center border-end">
+                        <img id="modal-img" src="" alt="Camisa" class="img-fluid mb-3" style="max-height: 180px; object-fit: contain;">
+                        <h5 id="modal-nome" class="fw-bold mb-1"></h5>
+                        <p id="modal-preco" class="fs-4 fw-bold text-success mb-2"></p>
+
+                        <div class="mb-3">
+                            <label class="small fw-semibold text-muted d-block mb-1">Selecione o tamanho:</label>
+                            <div class="btn-group" role="group" id="modal-tamanhos">
+                                <button type="button" class="btn btn-outline-dark btn-sm" onclick="escolherTamModal(this, 'P')">P</button>
+                                <button type="button" class="btn btn-outline-dark btn-sm active" onclick="escolherTamModal(this, 'M')">M</button>
+                                <button type="button" class="btn btn-outline-dark btn-sm" onclick="escolherTamModal(this, 'G')">G</button>
+                                <button type="button" class="btn btn-outline-dark btn-sm" onclick="escolherTamModal(this, 'GG')">GG</button>
+                            </div>
+                        </div>
+
+                        <div id="feedback-modal" class="small fw-semibold text-success"></div>
+                    </div>
+
+                    <!-- Coluna Direita: Resumo + API QR Code goQR.me -->
+                    <div class="col-md-6 text-center">
+                        <span class="badge bg-success-subtle text-success border border-success mb-2">
+                            ⚡ 10% OFF no Pix Instantâneo
+                        </span>
+                        <div class="p-3 bg-light rounded-3 border mb-2">
+                            <img id="modal-qrcode" src="" alt="QR Code Pix" width="180" height="180" class="rounded">
+                            <div class="mt-2 small text-muted" id="modal-pix-valor"></div>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="copiarPix()">
+                            📋 Copiar código Pix
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Botões Solicitados -->
+            <div class="modal-footer bg-light d-flex flex-wrap justify-content-between gap-2">
+                <button type="button" class="btn btn-outline-dark" onclick="continuarComprando()">
+                    ← Continuar Comprando
+                </button>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-warning fw-bold" onclick="adicionarViaModal()">
+                        🛒 Adicionar ao Carrinho (<span id="modal-qtd-carrinho">0</span>)
+                    </button>
+                    <button type="button" class="btn btn-success fw-bold" onclick="finalizarCompraModal()">
+                        ✅ Finalizar Compra
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
     
     <!--------- carregamento dos script ------------>
     <script src="script.js"></script>
