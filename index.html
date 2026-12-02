@@ -36,7 +36,7 @@
     </nav>
 
 
-        <!-- CAROUSEL ANIMADO (Etapa 4) -->
+          <!-- CAROUSEL ANIMADO (Etapa 4) -->
     <div id="carouselIndicators" class="carousel slide carousel-fade shadow" data-bs-ride="carousel" data-bs-interval="3500">
         <div class="carousel-indicators">
             <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="0" class="active" aria-current="true"></button>
@@ -44,17 +44,10 @@
             <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="2"></button>
         </div>
 
-                   <div class="carousel-inner">
+        <div class="carousel-inner">
             <div class="carousel-item active">
                 <img src="imagens/bahcarrosel1.jpg" class="d-block w-100" alt="Promoção 1">
             </div>
-            <div class="carousel-item">
-                <img src="imagens/carrosel2.jpg" class="d-block w-100" alt="Promoção 2">
-            </div>
-            <div class="carousel-item">
-                <img src="imagens/blackcarrosel3.jpg" class="d-block w-100" alt="Promoção 3">
-            </div>
-        </div>
 
             <div class="carousel-item">
                 <img src="imagens/carrosel2.jpg" class="d-block w-100" alt="Promoção 2">
@@ -63,6 +56,7 @@
                     <p class="mb-0">Nas compras acima de R$ 299,00 em qualquer camisa oficial.</p>
                 </div>
             </div>
+
             <div class="carousel-item">
                 <img src="imagens/blackcarrosel3.jpg" class="d-block w-100" alt="Promoção 3">
                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-4 p-3 border border-danger">
@@ -72,15 +66,16 @@
             </div>
         </div>
 
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndicators" data-bs-slide="prev">
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndicators" data-bs-slide="prev" style="z-index: 20;">
             <span class="carousel-control-prev-icon"></span>
             <span class="visually-hidden">Anterior</span>
         </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselIndicators" data-bs-slide="next">
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselIndicators" data-bs-slide="next" style="z-index: 20;">
             <span class="carousel-control-next-icon"></span>
             <span class="visually-hidden">Próximo</span>
         </button>
     </div>
+
     
     <!----------------------- banner -------------------------------->
     <div class="row">
@@ -430,10 +425,127 @@
         </div>
     </div>
 
+    <!-- Modal de Compra (Estrutura Base do Professor + Etapa 8 Bah Store) -->
+<div class="modal fade" id="modalCompra" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title fw-bold">⚽ Bah Store — Finalizar Pedido</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                <div class="row g-4 align-items-center">
+                    <!-- Imagem do Produto -->
+                    <div class="col-md-5 text-center">
+                        <img id="imagem-produto-modal" src="" alt="Camisa" class="img-fluid rounded border p-2" style="max-height: 220px; object-fit: contain;">
+                    </div>
+
+                    <!-- Informações, Tamanho e Preço -->
+                    <div class="col-md-7">
+                        <h4 id="nome-produto-modal" class="fw-bold mb-1"></h4>
+                        <p id="descricao-produto-modal" class="text-muted small mb-2"></p>
+                        <div id="preco-produto-modal" class="fs-4 fw-bold text-dark mb-1"></div>
+                        <small id="pix-produto-modal" class="text-success fw-bold d-block mb-3"></small>
+
+                        <!-- Escolha de Tamanho -->
+                        <div class="mb-3">
+                            <label for="tamanho-produto-modal" class="form-label small fw-bold">Escolha o Tamanho:</label>
+                            <select id="tamanho-produto-modal" class="form-select form-select-sm w-50 fw-semibold">
+                                <option value="P">P</option>
+                                <option value="M" selected>M</option>
+                                <option value="G">G</option>
+                                <option value="GG">GG</option>
+                            </select>
+                        </div>
+
+                        <!-- Área do QR Code (API goQR.me) -->
+                        <div id="area-qrcode" class="p-3 bg-light rounded border text-center d-none">
+                            <span class="badge bg-success mb-2">⚡ Pix Instantâneo (10% OFF)</span>
+                            <div>
+                                <img id="qrcode-produto" src="" alt="QR Code Pix" class="bg-white p-2 rounded border mb-2" width="180" height="180">
+                            </div>
+                            <button type="button" id="btn-copiar-pix" class="btn btn-sm btn-outline-success">
+                                📋 Copiar Código Pix
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Botões Solicitados + Funcionalidades Inovadoras -->
+            <div class="modal-footer bg-light d-flex flex-wrap justify-content-between gap-2">
+                <button type="button" id="btn-continuar-comprando" class="btn btn-outline-dark">
+                    ← Continuar Comprando
+                </button>
+                <div class="d-flex gap-2">
+                    <button type="button" id="btn-adicionar-carrinho" class="btn btn-warning fw-bold">
+                        🛒 Adicionar ao Carrinho (<span id="badge-carrinho-modal">0</span>)
+                    </button>
+                    <button type="button" id="btn-finalizar-compra" class="btn btn-success fw-bold">
+                        ✅ Finalizar Compra (Gerar Pix)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Bootstrap PRIMEIRO, script.js DEPOIS -->
     <script src="https://jsdelivr.net"></script>
     <script src="script.js"></script>
+    
+    <style>
+    /* Garante que apenas o slide ativo apareça e os botões fiquem clicáveis */
+    #carouselIndicators .carousel-item {
+        display: none !important;
+    }
+    #carouselIndicators .carousel-item.active {
+        display: block !important;
+    }
+    #carouselIndicators .carousel-control-prev,
+    #carouselIndicators .carousel-control-next {
+        z-index: 99 !important;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+    (function() {
+        const carrossel = document.getElementById("carouselIndicators");
+        if (!carrossel) return;
+
+        const slides = carrossel.querySelectorAll(".carousel-item");
+        const indicadores = carrossel.querySelectorAll(".carousel-indicators button");
+        const btnPrev = carrossel.querySelector(".carousel-control-prev");
+        const btnNext = carrossel.querySelector(".carousel-control-next");
+        let atual = 0;
+
+        function irParaSlide(index) {
+            if (index >= slides.length) index = 0;
+            if (index < 0) index = slides.length - 1;
+
+            slides.forEach((s, i) => s.classList.toggle("active", i === index));
+            indicadores.forEach((b, i) => b.classList.toggle("active", i === index));
+            atual = index;
+        }
+
+        if (btnNext) btnNext.onclick = () => irParaSlide(atual + 1);
+        if (btnPrev) btnPrev.onclick = () => irParaSlide(atual - 1);
+        indicadores.forEach((btn, i) => {
+            btn.onclick = () => irParaSlide(i);
+        });
+
+        setInterval(() => irParaSlide(atual + 1), 3500);
+    })();
+</script>
+
 </body>
 </html>
+
+
+
+    
 
 
 

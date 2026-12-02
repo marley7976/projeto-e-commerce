@@ -110,6 +110,42 @@
                 </div>
             </div>
         </div>
+
+        <!-- Comprovante Digital Inovador (aparece ao confirmar pagamento) -->
+<div id="area-recibo-pagina" class="mt-4 p-4 bg-white rounded-4 border border-success shadow-sm d-none">
+    <div class="text-center mb-3">
+        <div class="fs-1">🏆</div>
+        <h5 class="fw-bold text-success mb-1">Pagamento Pix Confirmado!</h5>
+        <span id="recibo-numero-pedido" class="badge bg-dark">Pedido #000000</span>
+    </div>
+
+    <div class="bg-light p-3 rounded-3 small mb-3">
+        <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Data/Hora:</span>
+            <strong id="recibo-data"></strong>
+        </div>
+        <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Total Pago (10% OFF):</span>
+            <strong id="recibo-valor" class="text-success"></strong>
+        </div>
+        <div class="d-flex justify-content-between">
+            <span class="text-muted">Rastreio Correios:</span>
+            <strong id="recibo-rastreio" class="text-primary"></strong>
+        </div>
+        <hr class="my-2">
+        <div id="recibo-itens" class="text-muted"></div>
+    </div>
+
+    <div class="d-grid gap-2">
+        <button type="button" class="btn btn-outline-success btn-sm fw-bold" onclick="copiarComprovante()">
+            📄 Copiar Comprovante
+        </button>
+        <a href="index.html" class="btn btn-success btn-sm fw-bold">
+            ⚽ Voltar para a Loja
+        </a>
+    </div>
+</div>
+
     </main>
 
     <!-------------------------- footer ----------------------------->
