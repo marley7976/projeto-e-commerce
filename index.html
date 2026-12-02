@@ -230,6 +230,7 @@
             <small class="text-white">&copy; 2026 BAH Store. Todos os direitos reservados.</small>
         </div>
     </footer>
+    
 
     <!-- Modal de Compra e Checkout Pix (Etapa 8) -->
 <div class="modal fade" id="modalCompra" tabindex="-1" aria-hidden="true">
@@ -295,7 +296,62 @@
     </div>
 </div>
 
-    
+        <!-- Modal Carrinho e Compra -->
+<div class="modal fade" id="modalCarrinho" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title">🛒 Seu Carrinho — Bah Store</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Barra de Progresso Frete Grátis (Funcionalidade Inovadora) -->
+        <div class="mb-3 p-2 bg-light rounded border">
+          <small id="texto-frete" class="fw-bold text-success"></small>
+          <div class="progress mt-1" style="height: 8px;">
+            <div id="barra-frete" class="progress-bar bg-success" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Lista de Itens do Carrinho -->
+        <div id="lista-carrinho" class="mb-3"></div>
+
+        <!-- Totais e Regras de Negócio -->
+        <div class="border-top pt-3 text-end">
+          <p class="mb-1">Subtotal (até 10x sem juros): <strong id="valor-subtotal">R$ 0,00</strong></p>
+          <p class="text-success fs-5 mb-0">No Pix (10% OFF): <strong id="valor-pix">R$ 0,00</strong></p>
+        </div>
+
+        <!-- Área do QR Code (aparece ao clicar em Finalizar Compra) -->
+        <div id="area-qrcode" class="text-center mt-4 p-3 bg-light rounded d-none">
+          <h6 class="fw-bold">Escaneie o QR Code para pagar com Pix</h6>
+          <img id="img-qrcode" src="" alt="QR Code Pix" class="img-fluid my-2 border p-2 bg-white rounded">
+          <p class="small text-muted mb-0">O pagamento com 10% de desconto é confirmado na hora!</p>
+        </div>
+      </div>
+
+      <!-- Os 3 Botões Solicitados -->
+      <div class="modal-footer justify-content-between">
+        <button type="button" id="btn-continuar" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+          ← Continuar Comprando
+        </button>
+        <div>
+          <button type="button" id="btn-limpar" class="btn btn-outline-danger me-2">
+            Esvaziar
+          </button>
+          <button type="button" id="btn-finalizar" class="btn btn-success fw-bold">
+            Finalizar Compra (Gerar Pix)
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
     <!--------- carregamento dos script ------------>
     <script src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
