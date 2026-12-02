@@ -618,3 +618,178 @@ iniciarBusca();
 renderizarVitrine();
 iniciarEventosModais();
 renderizarCarrinho();
+
+// =========================================================================
+// 7. LÓGICA DA PÁGINA DEDICADA DE CARRINHO (carrinho.html)
+// =========================================================================
+let codigoPixPaginaAtual = "";
+
+function obterDadosCarrinhoCompat() {
+    // Lê tanto a chave nova quanto a anterior para garantir compatibilidade total
+    const bruto = localStorage.getItem(typeof CHAVE_CARRINHO !== "undefined" ? CHAVE_CARRINHO : "carrinho_bahstore")
+               || localStorage.getItem("carrinho_bahstore")
+               || "[]";
+    try {
+        const lista = JSON.parse(bruto);
+        return Array.isArray(lista) ? lista : [];
+    } catch {
+        return [];
+    }
+}
+
+function salvarDadosCarrinhoCompat(lista) {
+    const chave = typeof CHAVE_CARRINHO !== "undefined" ? CHAVE_CARRINHO : "carrinho_bahstore";
+    localStorage.setItem(chave, JSON.stringify(lista));
+    renderizarPaginaCarrinho();
+    if (typeof atualizarBadges === "function") atualizarBadges();
+}
+
+function renderizarPaginaCarrinho() {
+    const container = document.getElementById("itens-carrinho");
+    if (!container) return; // Só executa na página carrinho.html
+
+    const lista = obterDadosCarrinhoCompat();
+    const btnEsvaziar = document.getElementById("btn-esvaziar-pagina");
+    const btnFinalizar = document.getElementById("btn-finalizar-pedido");
+    const areaQr = document.getElementById("area-qrcode-pagina");
+    if (areaQr) areaQr.classList.add("d-none");
+
+    if (lista.length === 0) {
+        container.innerHTML = `
+            <div class="card border-0 shadow-sm p-5 text-center">
+                <h4 class="text-muted mb-3">😕 Seu carrinho está vazio</h4>
+                <p class="text-muted mb-4">Explore nossa vitrine e escolha o manto do seu time!</p>
+                <div>
+                    <a href="index.html" class="btn btn-success px-4 fw-bold">Ir para a Loja</a>
+                </div>
+            </div>`;
+        if (btnEsvaziar) btnEsvaziar.classList.add("d-none");
+        if (btnFinalizar) btnFinalizar.disabled = true;
+        atualizarTotaisPaginaCarrinho(0);
+        return;
+    }
+
+    if (btnEsvaziar) btnEsvaziar.classList.remove("d-none");
+    if (btnFinalizar) btnFinalizar.disabled = false;
+
+    let subtotal = 0;
+
+    container.innerHTML = lista.map((item, index) => {
+        // Busca detalhes no catálogo se o item tiver apenas { id, tamanho, qtd }
+        const prodCatalogo = (typeof buscarProduto === "function") ? buscarProduto(item.id) : null;
+        const nome = prodCatalogo ? prodCatalogo.nome : (item.nome || "Camisa Oficial");
+        const preco = prodCatalogo ? prodCatalogo.preco : Number(item.preco || 0);
+        const imagem = prodCatalogo ? prodCatalogo.imagem : (item.img || item.imagem || "imagens/bahstore.jpg.jpg");
+        const tamanho = item.tamanho || "M";
+        const totalItem = preco * item.qtd;
+        subtotal += totalItem;
+
+        return `
+            <div class="card border-0 shadow-sm p-3">
+                <div class="row align-items-center g-3">
+                    <div class="col-3 col-md-2 text-center">
+                        <img src="${imagem}" alt="${nome}" class="img-fluid rounded" style="max-height: 85px; object-fit: contain;">
+                    </div>
+                    <div class="col-9 col-md-5">
+                        <h6 class="fw-bold mb-1">${nome}</h6>
+                        <span class="badge bg-dark">Tamanho: ${tamanho}</span>
+                        <div class="text-muted small mt-1">Unitário: ${preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</div>
+                    </div>
+                    <div class="col-6 col-md-3 d-flex align-items-center justify-content-md-center gap-2">
+                        <button class="btn btn-outline-dark btn-sm fw-bold" onclick="mudarQtdPagina(${index}, -1)">−</button>
+                        <span class="fw-bold px-2">${item.qtd}</span>
+                        <button class="btn btn-outline-dark btn-sm fw-bold" onclick="mudarQtdPagina(${index}, 1)">+</button>
+                    </div>
+                    <div class="col-6 col-md-2 text-end">
+                        <div class="fw-bold text-success mb-1">${totalItem.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</div>
+                        <button class="btn btn-link text-danger btn-sm p-0 text-decoration-none" onclick="removerItemPagina(${index})">Remover</button>
+                    </div>
+                </div>
+            </div>`;
+    }).join("");
+
+    atualizarTotaisPaginaCarrinho(subtotal);
+}
+
+function atualizarTotaisPaginaCarrinho(subtotal) {
+    const metaFrete = 299;
+    const totalPix = subtotal * 0.90;
+
+    const elSubtotal = document.getElementById("subtotal-pagina");
+    const elTotal = document.getElementById("total-carrinho");
+    const elFreteValor = document.getElementById("frete-valor-pagina");
+    const elBarra = document.getElementById("barra-frete-pagina");
+    const elTextoFrete = document.getElementById("texto-frete-pagina");
+
+    if (elSubtotal) elSubtotal.textContent = subtotal.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    if (elTotal) elTotal.textContent = totalPix.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    const pct = Math.min((subtotal / metaFrete) * 100, 100);
+    if (elBarra) elBarra.style.width = `${pct}%`;
+
+    if (subtotal === 0) {
+        if (elTextoFrete) elTextoFrete.textContent = "Adicione camisas para calcular o frete grátis.";
+        if (elFreteValor) elFreteValor.textContent = "—";
+    } else if (subtotal >= metaFrete) {
+        if (elTextoFrete) elTextoFrete.textContent = "🎉 Parabéns! Você ganhou FRETE GRÁTIS!";
+        if (elFreteValor) elFreteValor.textContent = "GRÁTIS";
+    } else {
+        const falta = (metaFrete - subtotal).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        if (elTextoFrete) elTextoFrete.textContent = `Faltam ${falta} para você ganhar Frete Grátis!`;
+        if (elFreteValor) elFreteValor.textContent = "R$ 19,90";
+    }
+}
+
+function mudarQtdPagina(index, delta) {
+    const lista = obterDadosCarrinhoCompat();
+    if (!lista[index]) return;
+    lista[index].qtd += delta;
+    if (lista[index].qtd <= 0) lista.splice(index, 1);
+    salvarDadosCarrinhoCompat(lista);
+}
+
+function removerItemPagina(index) {
+    const lista = obterDadosCarrinhoCompat();
+    lista.splice(index, 1);
+    salvarDadosCarrinhoCompat(lista);
+}
+
+function esvaziarCarrinhoPagina() {
+    salvarDadosCarrinhoCompat([]);
+}
+
+function gerarPixPagina() {
+    const lista = obterDadosCarrinhoCompat();
+    if (lista.length === 0) return;
+
+    const subtotal = lista.reduce((acc, item) => {
+        const prod = (typeof buscarProduto === "function") ? buscarProduto(item.id) : null;
+        const preco = prod ? prod.preco : Number(item.preco || 0);
+        return acc + preco * item.qtd;
+    }, 0);
+
+    const totalPix = (subtotal * 0.90).toFixed(2);
+    codigoPixPaginaAtual = `PIX-BAHSTORE-CARRINHO-R$${totalPix}`;
+
+    const imgQr = document.getElementById("img-qrcode-pagina");
+    const areaQr = document.getElementById("area-qrcode-pagina");
+
+    if (imgQr) {
+        imgQr.src = `https://qrserver.com{encodeURIComponent(codigoPixPaginaAtual)}`;
+    }
+    if (areaQr) areaQr.classList.remove("d-none");
+}
+
+function copiarPixPagina() {
+    if (navigator.clipboard && codigoPixPaginaAtual) {
+        navigator.clipboard.writeText(codigoPixPaginaAtual);
+        alert("📋 Código Pix copiado com sucesso!");
+    }
+}
+
+function confirmarCompraPagina() {
+    alert("🎉 Pagamento Pix confirmado! Seu pedido na Bah Store foi realizado com sucesso.");
+    esvaziarCarrinhoPagina();
+}
+
+document.addEventListener("DOMContentLoaded", renderizarPaginaCarrinho);
