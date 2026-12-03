@@ -1,11 +1,5 @@
 # ⚽ Bah Store — O manto que é tri!
-
-![Status](https://shields.io)
-![Versão](https://shields.io)
-![Licença](https://shields.io)
-
-![Logo Bah Store](imagens/bahstore.jpg)
-
+![Bahstore](./imagens/bahstore.jpg.jpg)
 ---
 
 ## 📖 Descrição do Projeto
