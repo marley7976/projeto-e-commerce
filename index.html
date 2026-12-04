@@ -11,9 +11,9 @@
 </head> 
 <body>
        <!----------------------------- area do header - lado esquerdo ------------------------------>
-    <nav style="position: sticky; top: 0; z-index: 1;" class="navbar navbar-expand-lg" data-bs-target="#menu" id="header">
+    <nav class="navbar navbar-expand-lg" data-bs-target="#menu" id="header">
         <div class="container">
-            <a style="text-decoration: none;" class="navbar text-white fs-5 d-flex align-items-center gap-2" href="index.html">
+            <a style="text-decoration: none;" class="navbar-brand marca text-white fs-5 d-flex align-items-center gap-2" href="index.html">
                 <img src="imagens/bahstore.jpg.jpg" alt="logo-bah-store" width="40" height="40" class="rounded-circle">
                 <span>Bah Store</span>
             </a>
@@ -22,8 +22,9 @@
             <div class="collapse navbar-collapse justify-content-end" id="menu">
                 <ul class="navbar-nav align-items-center">
                     <li class="nav-item"><a class="nav-link fs-5" href="sobrenos.html">Sobre nós</a></li>
-                    <li><a class="text-grey-dark text-decoration-none" href="carrinho.html">Carrinho</a></li>
+                    <li class="nav-item"><a class="nav-link fs-5" href="carrinho.html">Carrinho <span id="qtd-carrinho" class="badge bg-warning text-dark">0</span></a></li>
                     <li class="nav-item"><a class="nav-link fs-5" href="contato.html">Contato</a></li>
+                    <li class="nav-item"><a class="nav-link fs-5" href="cadastro.html">Minha Conta</a></li>
                     <!-- logo -->
                     <li class="nav-item ms-lg-3">
                         <a class="btn d-flex align-items-center px-3 py-2" href="index.html">
@@ -61,44 +62,37 @@
                 <a href="#lista-produtos" class="btn-banner-acao" aria-label="Comprar Agora"></a>
             </div>
         </div>
+        
 
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndicators" data-bs-slide="prev" style="z-index: 30;">
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndicators" data-bs-slide="prev">
             <span class="carousel-control-prev-icon"></span>
             <span class="visually-hidden">Anterior</span>
         </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselIndicators" data-bs-slide="next" style="z-index: 30;">
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselIndicators" data-bs-slide="next">
             <span class="carousel-control-next-icon"></span>
             <span class="visually-hidden">Próximo</span>
         </button>
     </div>
 
 
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndicators" data-bs-slide="prev" style="z-index: 20;">
-            <span class="carousel-control-prev-icon"></span>
-            <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselIndicators" data-bs-slide="next" style="z-index: 20;">
-            <span class="carousel-control-next-icon"></span>
-            <span class="visually-hidden">Próximo</span>
-        </button>
-    </div>
-
-        <!---------------------- FAIXA DE BENEFÍCIOS BLACK FRIDAY ---------------------->
+            <!---------------------- FAIXA DE BENEFÍCIOS BLACK FRIDAY ---------------------->
     <section class="beneficios-bf py-4 mb-5">
         <div class="container">
             <div class="row g-3">
 
+                <!-- Card 1: Frete Grátis Clicável -->
                 <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="bf-card h-100 d-flex align-items-center gap-3 p-3">
+                    <div class="bf-card h-100 d-flex align-items-center gap-3 p-3" onclick="abrirCalculadoraFrete()" style="cursor: pointer;" title="Clique para simular seu frete">
                         <div class="bf-icon">🚚</div>
                         <div>
-                            <span class="bf-tag">OFFERTA BF</span>
+                            <span class="bf-tag">SIMULAR CEP</span>
                             <h6 class="mb-0 fw-bold text-white">Frete Grátis</h6>
-                            <small class="bf-sub">Acima de R$ 299 para todo Brasil</small>
+                            <small class="bf-sub">Acima de R$ 299 • Clique para calcular</small>
                         </div>
                     </div>
                 </div>
 
+                <!-- Card 2: Pix 10% OFF -->
                 <div class="col-12 col-sm-6 col-lg-3">
                     <div class="bf-card bf-destaque h-100 d-flex align-items-center gap-3 p-3">
                         <div class="bf-icon">⚡</div>
@@ -110,6 +104,7 @@
                     </div>
                 </div>
 
+                <!-- Card 3: Compra Segura -->
                 <div class="col-12 col-sm-6 col-lg-3">
                     <div class="bf-card h-100 d-flex align-items-center gap-3 p-3">
                         <div class="bf-icon">🛡️</div>
@@ -121,6 +116,7 @@
                     </div>
                 </div>
 
+                <!-- Card 4: Troca Grátis -->
                 <div class="col-12 col-sm-6 col-lg-3">
                     <div class="bf-card h-100 d-flex align-items-center gap-3 p-3">
                         <div class="bf-icon">🔄</div>
@@ -137,12 +133,13 @@
     </section>
 
 
+
     
     <!---------------------- area dos produtos ---------------------->
     <div class="container">
         <!-- busca de produtos -->
         <div class="row justify-content-center mb-4">
-            <h1 class="pb-4 display-3 text-center">Encontre tudo em um só lugar</h1>
+            <h1 class="col-12 pb-4 display-3 text-center">Encontre tudo em um só lugar</h1>
             <div class="col-12 col-md-8 col-lg-6">
                 <form id="form-busca" class="search-box d-flex align-items-center bg-white p-2">
                     <input 
@@ -157,14 +154,18 @@
             </div>
         </div>
 
-        <!------------- filtro rápido por categorias --------------->
+                <!------------- filtro rápido por categorias + Botão Gráfico (Etapa 9) --------------->
         <div class="row justify-content-center mb-5">
-            <div class="col-12">
+            <div class="col-12 d-flex flex-wrap justify-content-center align-items-center gap-2">
                 <div id="lista-categorias" class="d-flex flex-wrap justify-content-center gap-2">
-                    <!-- as pílulas de categoria serão inseridas aqui -->
+                    <!-- as pílulas de categoria traduzidas serão inseridas aqui -->
                 </div>
+                <button type="button" class="btn btn-dark rounded-pill px-4 py-2 fw-bold shadow-sm" onclick="abrirModalGraficos()">
+                    📊 Estatísticas da Loja
+                </button>
             </div>
         </div>
+
 
         <!-- montagem dos cards -->
         <div class="row" id="lista-produtos">
@@ -180,9 +181,9 @@
             <div class="footer-column">
                 <h3>Institucional</h3>
                 <ul class="list-unstyled d-flex flex-column gap-2">
-                    <li><a class="text-grey-dark text-decoration-none" href="#">Sobre Nós</a></li>
+                    <li><a class="text-grey-dark text-decoration-none" href="sobrenos.html">Sobre Nós</a></li>
                     <li><a class="text-grey-dark text-decoration-none" href="#">Central de ajuda</a></li>
-                    <li><a class="text-grey-dark text-decoration-none" href="#">Fale conosco</a></li>
+                    <li><a class="text-grey-dark text-decoration-none" href="contato.html">Fale conosco</a></li>
                 </ul>
             </div>
 
@@ -192,9 +193,9 @@
                 <ul class="list-unstyled d-flex flex-column gap-2">
                     <li><a class="text-grey-dark text-decoration-none" href="#">Meus pedidos</a></li>
                     <li><a class="text-grey-dark text-decoration-none" href="#">Lista de desejos</a></li>
-                    <li><a class="text-grey-dark text-decoration-none" href="#">Carrinho</a></li>
+                    <li><a class="text-grey-dark text-decoration-none" href="carrinho.html">Carrinho</a></li>
                     <li><a class="text-grey-dark text-decoration-none" href="#">Acompanhar Entrega</a></li>
-                    <li><a class="text-grey-dark text-decoration-none" href="#">Dados Cadastrais</a></li>
+                    <li><a class="text-grey-dark text-decoration-none" href="cadastro.html">Dados Cadastrais</a></li>
                 </ul>
             </div>
 
@@ -233,327 +234,70 @@
     </footer>
     
 
-    <!-- Modal de Compra e Checkout Pix (Etapa 8) -->
-<div class="modal fade" id="modalCompra" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-            <div class="modal-header text-white" style="background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);">
-                <h5 class="modal-title fw-bold">⚽ Finalizar Pedido — Bah Store</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
-            </div>
-
-            <div class="modal-body p-4">
-                <div class="row g-4 align-items-center">
-                    <!-- Coluna Esquerda: Produto e Tamanho -->
-                    <div class="col-md-6 text-center border-end">
-                        <img id="modal-img" src="" alt="Camisa" class="img-fluid mb-3" style="max-height: 180px; object-fit: contain;">
-                        <h5 id="modal-nome" class="fw-bold mb-1"></h5>
-                        <p id="modal-preco" class="fs-4 fw-bold text-success mb-2"></p>
-
-                        <div class="mb-3">
-                            <label class="small fw-semibold text-muted d-block mb-1">Selecione o tamanho:</label>
-                            <div class="btn-group" role="group" id="modal-tamanhos">
-                                <button type="button" class="btn btn-outline-dark btn-sm" onclick="escolherTamModal(this, 'P')">P</button>
-                                <button type="button" class="btn btn-outline-dark btn-sm active" onclick="escolherTamModal(this, 'M')">M</button>
-                                <button type="button" class="btn btn-outline-dark btn-sm" onclick="escolherTamModal(this, 'G')">G</button>
-                                <button type="button" class="btn btn-outline-dark btn-sm" onclick="escolherTamModal(this, 'GG')">GG</button>
-                            </div>
-                        </div>
-
-                        <div id="feedback-modal" class="small fw-semibold text-success"></div>
-                    </div>
-
-                    <!-- Coluna Direita: Resumo + API QR Code goQR.me -->
-                    <div class="col-md-6 text-center">
-                        <span class="badge bg-success-subtle text-success border border-success mb-2">
-                            ⚡ 10% OFF no Pix Instantâneo
-                        </span>
-                        <div class="p-3 bg-light rounded-3 border mb-2">
-                            <img id="modal-qrcode" src="" alt="QR Code Pix" width="180" height="180" class="rounded">
-                            <div class="mt-2 small text-muted" id="modal-pix-valor"></div>
-                        </div>
-                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="copiarPix()">
-                            📋 Copiar código Pix
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3 Botões Solicitados -->
-            <div class="modal-footer bg-light d-flex flex-wrap justify-content-between gap-2">
-                <button type="button" class="btn btn-outline-dark" onclick="continuarComprando()">
-                    ← Continuar Comprando
-                </button>
-                <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-warning fw-bold" onclick="adicionarViaModal()">
-                        🛒 Adicionar ao Carrinho (<span id="modal-qtd-carrinho">0</span>)
-                    </button>
-                    <button type="button" class="btn btn-success fw-bold" onclick="finalizarCompraModal()">
-                        ✅ Finalizar Compra
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-                <small class="text-white">&copy; 2026 BAH Store. Todos os direitos reservados.</small>
-        </div>
-    </footer>
-
-    <!-- =========================================================================
-         MODAL 1: COMPRA RÁPIDA DO PRODUTO (#modalCompra)
-         ========================================================================= -->
-    <div class="modal fade" id="modalCompra" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg">
-                <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title">⚽ Bah Store — Detalhes do Manto</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row g-3 align-items-center">
-                        <div class="col-md-5 text-center">
-                            <img id="modal-img" src="" alt="Camisa" class="img-fluid rounded border p-2" style="max-height: 230px;">
-                        </div>
-                        <div class="col-md-7">
-                            <span id="modal-categoria" class="badge bg-success mb-1"></span>
-                            <h4 id="modal-nome" class="fw-bold mb-1"></h4>
-                            <p id="modal-descricao" class="text-muted small mb-2"></p>
-                            <div id="modal-preco" class="fs-4 fw-bold text-dark"></div>
-                            <small id="modal-parcelas" class="text-muted d-block mb-3"></small>
-
-                            <!-- Escolha de Tamanho (data-tam) -->
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold small d-block">Tamanho:</label>
-                                <div id="modal-tamanhos" class="btn-group" role="group">
-                                    <button type="button" class="btn btn-outline-dark btn-sm" data-tam="P">P</button>
-                                    <button type="button" class="btn btn-outline-dark btn-sm active" data-tam="M">M</button>
-                                    <button type="button" class="btn btn-outline-dark btn-sm" data-tam="G">G</button>
-                                    <button type="button" class="btn btn-outline-dark btn-sm" data-tam="GG">GG</button>
-                                </div>
-                            </div>
-
-                            <!-- Quantidade -->
-                            <div class="d-flex align-items-center gap-2 mb-3">
-                                <span class="fw-semibold small">Quantidade:</span>
-                                <button type="button" id="modal-menos" class="btn btn-outline-dark btn-sm">−</button>
-                                <span id="modal-qtd" class="fw-bold px-2">1</span>
-                                <button type="button" id="modal-mais" class="btn btn-outline-dark btn-sm">+</button>
-                            </div>
-
-                            <!-- QR Code Pix do Produto (API goQR.me) -->
-                            <div class="p-3 bg-light rounded border text-center">
-                                <div id="modal-pix-valor" class="fw-bold text-success mb-2"></div>
-                                <img id="modal-qrcode" src="" alt="QR Code Pix" class="bg-white p-2 rounded border mb-2">
-                                <div>
-                                    <button type="button" id="btn-copiar-pix-modal" class="btn btn-sm btn-outline-success">
-                                        📋 Copiar Código Pix
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3 Botões Solicitados -->
-                <div class="modal-footer bg-light d-flex flex-wrap justify-content-between gap-2">
-                    <button type="button" id="btn-continuar-modal" class="btn btn-outline-dark">
-                        ← Continuar Comprando
-                    </button>
-                    <div class="d-flex gap-2">
-                        <button type="button" id="btn-adicionar-modal" class="btn btn-warning fw-bold">
-                            🛒 Adicionar ao Carrinho (<span id="modal-qtd-carrinho">0</span>)
-                        </button>
-                        <button type="button" id="btn-finalizar-modal" class="btn btn-success fw-bold">
-                            ✅ Finalizar Compra
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================================
-         MODAL 2: CARRINHO DE COMPRAS & PAGAMENTO PIX (#modalCarrinho)
-         ========================================================================= -->
-    <div class="modal fade" id="modalCarrinho" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg">
-                <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title">🛒 Meu Carrinho — Bah Store</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <!-- Barra de Frete Grátis -->
-                    <div class="mb-3 p-2 bg-light rounded border">
-                        <small id="texto-frete" class="fw-bold text-success"></small>
-                        <div class="progress mt-1" style="height: 8px;">
-                            <div id="barra-frete" class="progress-bar bg-success" style="width: 0%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Lista de Itens -->
-                    <div id="lista-carrinho" class="mb-3"></div>
-
-                    <!-- Totais -->
-                    <div class="border-top pt-2 text-end">
-                        <div>Subtotal: <strong id="valor-subtotal">R$ 0,00</strong></div>
-                        <div class="text-success fs-5">Total no Pix (10% OFF): <strong id="valor-pix">R$ 0,00</strong></div>
-                    </div>
-
-                    <!-- Área QR Code Pix (goQR.me + Temporizador) -->
-                    <div id="area-qrcode" class="text-center mt-3 p-3 bg-light rounded border d-none">
-                        <h6 class="fw-bold mb-1" id="pix-pedido"></h6>
-                        <p class="text-success fw-bold fs-5 mb-1" id="pix-total"></p>
-                        <small id="pix-timer" class="text-danger fw-bold d-block mb-2"></small>
-                        <img id="img-qrcode" src="" alt="QR Code Pix" class="bg-white p-2 rounded border mb-2">
-                        <div class="d-flex justify-content-center gap-2 mt-2">
-                            <button type="button" id="btn-copiar-pix" class="btn btn-sm btn-outline-dark">📋 Copiar Pix</button>
-                            <button type="button" id="btn-confirmar-pix" class="btn btn-sm btn-success fw-bold">✔️ Já Paguei</button>
-                        </div>
-                    </div>
-
-                    <!-- Área Pedido Confirmado -->
-                    <div id="area-sucesso" class="alert alert-success text-center mt-3 d-none">
-                        🎉 <strong>Pagamento confirmado!</strong> Obrigado por comprar na Bah Store!
-                    </div>
-                </div>
-
-                <div class="modal-footer bg-light justify-content-between">
-                    <button type="button" id="btn-continuar" class="btn btn-outline-dark">← Continuar Comprando</button>
-                    <div>
-                        <button type="button" id="btn-limpar" class="btn btn-outline-danger me-2">Esvaziar</button>
-                        <button type="button" id="btn-finalizar" class="btn btn-success fw-bold">Finalizar Compra (Pix)</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal de Compra (Estrutura Base do Professor + Etapa 8 Bah Store) -->
-<div class="modal fade" id="modalCompra" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg">
+<!-- ⬇️ MODAL CALCULADORA DE FRETE (API VIACEP) ⬇️ -->
+<div class="modal fade" id="modalFrete" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
             <div class="modal-header bg-dark text-white">
-                <h5 class="modal-title fw-bold">⚽ Bah Store — Finalizar Pedido</h5>
+                <h5 class="modal-title fw-bold">🚚 Calcular Frete e Prazo — Bah Store</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
             </div>
-
             <div class="modal-body p-4">
-                <div class="row g-4 align-items-center">
-                    <!-- Imagem do Produto -->
-                    <div class="col-md-5 text-center">
-                        <img id="imagem-produto-modal" src="" alt="Camisa" class="img-fluid rounded border p-2" style="max-height: 220px; object-fit: contain;">
-                    </div>
+                <p class="text-muted small mb-3">
+                    Digite seu CEP abaixo. Compras a partir de <strong>R$ 299,00</strong> têm <strong>Frete Grátis</strong> para todo o Brasil!
+                </p>
 
-                    <!-- Informações, Tamanho e Preço -->
-                    <div class="col-md-7">
-                        <h4 id="nome-produto-modal" class="fw-bold mb-1"></h4>
-                        <p id="descricao-produto-modal" class="text-muted small mb-2"></p>
-                        <div id="preco-produto-modal" class="fs-4 fw-bold text-dark mb-1"></div>
-                        <small id="pix-produto-modal" class="text-success fw-bold d-block mb-3"></small>
-
-                        <!-- Escolha de Tamanho -->
-                        <div class="mb-3">
-                            <label for="tamanho-produto-modal" class="form-label small fw-bold">Escolha o Tamanho:</label>
-                            <select id="tamanho-produto-modal" class="form-select form-select-sm w-50 fw-semibold">
-                                <option value="P">P</option>
-                                <option value="M" selected>M</option>
-                                <option value="G">G</option>
-                                <option value="GG">GG</option>
-                            </select>
-                        </div>
-
-                        <!-- Área do QR Code (API goQR.me) -->
-                        <div id="area-qrcode" class="p-3 bg-light rounded border text-center d-none">
-                            <span class="badge bg-success mb-2">⚡ Pix Instantâneo (10% OFF)</span>
-                            <div>
-                                <img id="qrcode-produto" src="" alt="QR Code Pix" class="bg-white p-2 rounded border mb-2" width="180" height="180">
-                            </div>
-                            <button type="button" id="btn-copiar-pix" class="btn btn-sm btn-outline-success">
-                                📋 Copiar Código Pix
-                            </button>
-                        </div>
-                    </div>
+                <div class="input-group mb-3">
+                    <input type="text" id="input-cep-frete" class="form-control" placeholder="Ex: 90810-240" maxlength="9">
+                    <button class="btn btn-success fw-bold px-4" type="button" onclick="calcularFreteCEP()">
+                        Calcular
+                    </button>
                 </div>
-            </div>
 
-            <!-- 3 Botões Solicitados + Funcionalidades Inovadoras -->
-            <div class="modal-footer bg-light d-flex flex-wrap justify-content-between gap-2">
-                <button type="button" id="btn-continuar-comprando" class="btn btn-outline-dark">
-                    ← Continuar Comprando
-                </button>
-                <div class="d-flex gap-2">
-                    <button type="button" id="btn-adicionar-carrinho" class="btn btn-warning fw-bold">
-                        🛒 Adicionar ao Carrinho (<span id="badge-carrinho-modal">0</span>)
-                    </button>
-                    <button type="button" id="btn-finalizar-compra" class="btn btn-success fw-bold">
-                        ✅ Finalizar Compra (Gerar Pix)
-                    </button>
+                <div id="resultado-frete-modal" class="p-3 rounded-3 bg-light border d-none"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ⬆️ FIM DO MODAL DO FRETE ⬆️ -->
+
+<!-- Modal de Gráficos com Chart.js (Etapa 9) -->
+<div class="modal fade" id="modalGraficos" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title fw-bold">📊 Painel Analítico — Bah Store</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-4">
+                    <!-- Gráfico 1: Camisas por Categoria -->
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <h6 class="fw-bold text-center mb-3">Camisas por Categoria</h6>
+                            <div style="position: relative; height: 240px;">
+                                <canvas id="graficoCategorias"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gráfico 2: Preço Original vs Preço Pix -->
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <h6 class="fw-bold text-center mb-3">Preços: Cartão vs Pix (10% OFF)</h6>
+                            <div style="position: relative; height: 240px;">
+                                <canvas id="graficoPrecos"></canvas>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-    <!-- Bootstrap PRIMEIRO, script.js DEPOIS -->
-    <script src="https://jsdelivr.net"></script>
+    <!-- Bibliotecas (sempre antes do script.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="script.js"></script>
-    
-    <style>
-    /* Garante que apenas o slide ativo apareça e os botões fiquem clicáveis */
-    #carouselIndicators .carousel-item {
-        display: none !important;
-    }
-    #carouselIndicators .carousel-item.active {
-        display: block !important;
-    }
-    #carouselIndicators .carousel-control-prev,
-    #carouselIndicators .carousel-control-next {
-        z-index: 99 !important;
-        cursor: pointer;
-    }
-</style>
-
-<script>
-    (function() {
-        const carrossel = document.getElementById("carouselIndicators");
-        if (!carrossel) return;
-
-        const slides = carrossel.querySelectorAll(".carousel-item");
-        const indicadores = carrossel.querySelectorAll(".carousel-indicators button");
-        const btnPrev = carrossel.querySelector(".carousel-control-prev");
-        const btnNext = carrossel.querySelector(".carousel-control-next");
-        let atual = 0;
-
-        function irParaSlide(index) {
-            if (index >= slides.length) index = 0;
-            if (index < 0) index = slides.length - 1;
-
-            slides.forEach((s, i) => s.classList.toggle("active", i === index));
-            indicadores.forEach((b, i) => b.classList.toggle("active", i === index));
-            atual = index;
-        }
-
-        if (btnNext) btnNext.onclick = () => irParaSlide(atual + 1);
-        if (btnPrev) btnPrev.onclick = () => irParaSlide(atual - 1);
-        indicadores.forEach((btn, i) => {
-            btn.onclick = () => irParaSlide(i);
-        });
-
-        setInterval(() => irParaSlide(atual + 1), 3500);
-    })();
-</script>
-
 </body>
 </html>
-
-
-
-    
-
-
-
-
-   

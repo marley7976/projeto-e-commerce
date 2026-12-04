@@ -67,6 +67,16 @@ const minhasCamisas = [
 
 let codigoPixGerado = "";
 
+// Total no Pix: 10% OFF nos produtos + frete (grátis a partir de R$ 299)
+function calcularTotalPix(subtotal) {
+    const frete = subtotal > 0 && subtotal < 299 ? 19.90 : 0;
+    return subtotal * 0.90 + frete;
+}
+
+function formatarBRL(valor) {
+    return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
 function obterCarrinho() {
     return JSON.parse(localStorage.getItem("carrinhoBahStore")) || [];
 }
@@ -143,7 +153,7 @@ function carregarProdutos(termo, categoria) {
     if (produtosFiltrados.length === 0) {
         container.innerHTML =
             '<div class="col-12 text-center py-5">' +
-                '<p class="text-muted fs-5">Nenhuma camisa encontrada para "<strong>' + termo + '</strong>".</p>' +
+                '<p class="text-muted fs-5">Nenhuma camisa encontrada.</p>' +
                 '<button type="button" class="btn btn-outline-success rounded-pill px-4" onclick="carregarProdutos()">Ver todas as camisas</button>' +
             '</div>';
         return;
@@ -173,6 +183,7 @@ function carregarProdutos(termo, categoria) {
                                 '<option value="P">Tamanho: P</option>' +
                                 '<option value="M" selected>Tamanho: M</option>' +
                                 '<option value="G">Tamanho: G</option>' +
+                                '<option value="GG">Tamanho: GG</option>' +
                             '</select>' +
                         '</div>' +
                         '<div class="product-price">' + precoFormatado + '</div>' +
@@ -272,41 +283,37 @@ function renderizarPaginaCarrinho() {
     if (btnEsvaziar) btnEsvaziar.classList.remove("d-none");
     if (btnFinalizar) btnFinalizar.disabled = false;
 
-    let subtotal = 0;
-container.innerHTML = carrinho.map(function(item, index) {
-const totalItem = item.preco * item.quantidade;
-subtotal += totalItem;
-const unitarioBRL = item.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const totalItemBRL = totalItem.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-return (
-'' +
-'' +
-'' +
-'' +
-'' +
-'' +
-'' + item.nome + '' +
-'Tamanho: ' + (item.tamanho || "M") + '' +
-'Unitário: ' + unitarioBRL + '' +
-'' +
-'' +
-'−' +
-'' + item.quantidade + '' +
-'+' +
-'' +
-'' +
-'' + totalItemBRL + '' +
-'Remover' +
-'' +
-'' +
-''
-);
-}).join("");
-atualizarTotaisCarrinho(subtotal);
+        let subtotal = 0;
+    container.innerHTML = carrinho.map(function(item, index) {
+        const totalItem = item.preco * item.quantidade;
+        subtotal += totalItem;
+        return `
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body d-flex flex-wrap align-items-center gap-3">
+                    <img src="${item.imagem}" alt="${item.nome}" width="80" height="80" style="object-fit: contain;">
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-1">${item.nome}</h6>
+                        <small class="text-muted d-block">Tamanho: ${item.tamanho || "M"}</small>
+                        <small class="text-muted">Unitário: ${formatarBRL(item.preco)}</small>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-outline-dark btn-sm" onclick="alterarQuantidadePagina(${index}, -1)">−</button>
+                        <span class="fw-bold">${item.quantidade}</span>
+                        <button type="button" class="btn btn-outline-dark btn-sm" onclick="alterarQuantidadePagina(${index}, 1)">+</button>
+                    </div>
+                    <div class="text-end">
+                        <div class="fw-bold">${formatarBRL(totalItem)}</div>
+                        <button type="button" class="btn btn-link btn-sm text-danger p-0" onclick="removerItemPagina(${index})">Remover</button>
+                    </div>
+                </div>
+            </div>`;
+    }).join("");
+    atualizarTotaisCarrinho(subtotal);
 }
+
 function atualizarTotaisCarrinho(subtotal) {
 const metaFrete = 299;
-const totalPix = subtotal * 0.90;
+const totalPix = calcularTotalPix(subtotal);
 const elSub = document.getElementById("subtotal-pagina");
 const elTot = document.getElementById("total-carrinho");
 const elBarra = document.getElementById("barra-frete-pagina");
@@ -354,7 +361,7 @@ function gerarPixPagina() {
         return acc + item.preco * item.quantidade;
     }, 0);
 
-    const totalPix = (subtotal * 0.90).toFixed(2);
+    const totalPix = calcularTotalPix(subtotal).toFixed(2);
     codigoPixGerado = "PIX BAH STORE CARRINHO | Total Pix: R$ " + totalPix;
 
     const imgQr = document.getElementById("img-qrcode-pagina");
@@ -391,7 +398,7 @@ function confirmarCompraPagina() {
     const subtotal = carrinho.reduce(function(acc, item) {
         return acc + item.preco * item.quantidade;
     }, 0);
-    const totalPix = (subtotal * 0.90).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const totalPix = calcularTotalPix(subtotal).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
     const resumoItens = carrinho.map(function(item) {
         return item.quantidade + "x " + item.nome + " (Tam. " + (item.tamanho || "M") + ")";
@@ -441,3 +448,130 @@ carregarCategorias();
 carregarProdutos();
 atualizarContadorCarrinho();
 renderizarPaginaCarrinho();
+
+
+
+// =========================================================================
+// ETAPA 9: GRÁFICOS COM CHART.JS DENTRO DO MODAL
+// =========================================================================
+let instanciaGraficoCat = null;
+let instanciaGraficoPreco = null;
+
+function abrirModalGraficos() {
+    const modalEl = document.getElementById("modalGraficos");
+    if (!modalEl) return;
+    // Desenha só depois que o modal terminou de abrir (antes disso o canvas não tem tamanho)
+    modalEl.addEventListener("shown.bs.modal", renderizarGraficosLoja, { once: true });
+    bootstrap.Modal.getOrCreateInstance(modalEl).show();
+}
+
+function renderizarGraficosLoja() {
+    if (typeof Chart === "undefined") return;
+
+    const nomesTraduzidos = {
+        brasil: "Clubes Brasileiros",
+        europa: "Times Europeus",
+        selecoes: "Seleções"
+    };
+
+    const contagem = {};
+    minhasCamisas.forEach(function(camisa) {
+        const nomeCat = nomesTraduzidos[camisa.category] || camisa.category;
+        contagem[nomeCat] = (contagem[nomeCat] || 0) + 1;
+    });
+
+    const ctxCat = document.getElementById("graficoCategorias");
+    if (ctxCat) {
+        if (instanciaGraficoCat) instanciaGraficoCat.destroy();
+        instanciaGraficoCat = new Chart(ctxCat, {
+            type: "doughnut",
+            data: {
+                labels: Object.keys(contagem),
+                datasets: [{
+                    label: "Modelos",
+                    data: Object.values(contagem),
+                    backgroundColor: ["#198754", "#0d6efd", "#ffc107"],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+
+    const nomesCamisas = minhasCamisas.map(function(c) {
+        return c.title.replace("Camisa ", "").replace(" 2026", "");
+    });
+    const precosCartao = minhasCamisas.map(function(c) {
+        return c.price;
+    });
+    const precosPix = minhasCamisas.map(function(c) {
+        return Number((c.price * 0.90).toFixed(2));
+    });
+
+    const ctxPrecos = document.getElementById("graficoPrecos");
+    if (ctxPrecos) {
+        if (instanciaGraficoPreco) instanciaGraficoPreco.destroy();
+        instanciaGraficoPreco = new Chart(ctxPrecos, {
+            type: "bar",
+            data: {
+                labels: nomesCamisas,
+                datasets: [
+                    {
+                        label: "Cartão (R$)",
+                        data: precosCartao,
+                        backgroundColor: "#6c757d"
+                    },
+                    {
+                        label: "Pix 10% OFF (R$)",
+                        data: precosPix,
+                        backgroundColor: "#22c55e"
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+}
+
+// =========================================================================
+// CALCULADORA DE FRETE (API VIACEP)
+// =========================================================================
+function abrirCalculadoraFrete() {
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("modalFrete")).show();
+}
+
+async function calcularFreteCEP() {
+    const cep = document.getElementById("input-cep-frete").value.replace(/\D/g, "");
+    const resultado = document.getElementById("resultado-frete-modal");
+    resultado.classList.remove("d-none");
+
+    if (cep.length !== 8) {
+        resultado.textContent = "Digite um CEP com 8 números.";
+        return;
+    }
+    resultado.textContent = "Consultando...";
+    try {
+        const resposta = await fetch("https://viacep.com.br/ws/" + cep + "/json/");
+        const dados = await resposta.json();
+        if (dados.erro) {
+            resultado.textContent = "CEP não encontrado.";
+            return;
+        }
+        resultado.textContent = "Entrega para " + dados.localidade + "/" + dados.uf +
+            ": R$ 19,90. Grátis em compras a partir de R$ 299,00.";
+    } catch (erro) {
+        resultado.textContent = "Não foi possível consultar o CEP. Tente novamente.";
+    }
+}
